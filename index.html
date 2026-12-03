@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dufsao189's Half Grip mods</title>
+<meta name="description" content="Mods for Half Grip Demo: a map editor, race maps, Endless mode and a possessed RC car.">
+<link rel="icon" href="img/mapkit.png">
+<style>
+  :root {
+    --bg: #15171c; --panel: #1e2128; --panel2: #252932; --line: #333845; --text: #e6e3dc; --muted: #9aa0ab;
+    --accent: #f0b43c; --pink: #ff3d9e; --cyan: #2ee6ff; --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding: 56px 0 36px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(900px 300px at 15% 0%, rgba(255, 61, 158, .12), transparent 70%),
+                radial-gradient(900px 300px at 85% 0%, rgba(46, 230, 255, .10), transparent 70%); }
+  header h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 46px); letter-spacing: -.5px; }
+  header h1 span { color: var(--accent); }
+  header p { margin: 0; max-width: 720px; color: var(--muted); font-size: 18px; }
+  nav { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a { text-decoration: none; color: var(--text); background: var(--panel2); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 14px; }
+  nav a:hover { border-color: var(--accent); }
+
+  section { padding: 40px 0 8px; }
+  section > h2 { margin: 0 0 6px; font-size: 24px; }
+  section > p.lead { margin: 0 0 20px; color: var(--muted); }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .card .shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border-bottom: 1px solid var(--line); }
+  .card .body { padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card .title { display: flex; gap: 14px; align-items: center; }
+  .card .title img { width: 56px; height: 56px; image-rendering: pixelated; border-radius: 8px; flex: none; }
+  .card h3 { margin: 0; font-size: 20px; }
+  .card .tag { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .card p { margin: 0; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card .links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-block; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1408; }
+  .needs { font-size: 13px; color: var(--muted); }
+  .needs b { color: var(--text); font-weight: 600; }
+
+  .feature { display: grid; grid-template-columns: 1.25fr 1fr; }
+  .feature .shot { aspect-ratio: auto; height: 100%; object-position: left top; border-bottom: 0; border-right: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .retired { opacity: .8; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); vertical-align: 3px; margin-left: 6px; }
+
+  .start { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; }
+  .start ol { margin: 0; padding-left: 22px; }
+  .start li { margin: 4px 0; }
+  code { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; font-size: 14px; }
+
+  footer { margin-top: 48px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .credit { color: var(--text); font-size: 16px; margin-bottom: 6px; }
+
+  @media (max-width: 820px) {
+    .feature { grid-template-columns: 1fr; }
+    .feature .shot { aspect-ratio: 16 / 9; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Half Grip mods by <span>dufsao189</span></h1>
+    <p>Mods for <b>Half Grip Demo</b>: a browser map editor anyone can make race maps with, the maps made with it, an Endless mode, and a possessed RC car. All free and open source.</p>
+    <nav>
+      <a href="#mapkit">Map editor</a>
+      <a href="#maps">Maps</a>
+      <a href="#mods">Gameplay mods</a>
+      <a href="#install">How to install</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="mapkit">
+    <h2>Make your own maps</h2>
+    <p class="lead">Figure Eight, Jump Park and Canyon Run below were all made in it.</p>
+    <article class="card feature">
+      <img class="shot" src="img/mapkit-shot.jpg" alt="The MapKit editor with Jump Park open" loading="lazy">
+      <div class="body">
+        <div class="title">
+          <img src="img/mapkit.png" alt="">
+          <div><h3>Half Grip MapKit</h3><p class="tag">A map editor in your browser, plus the mod that plays its maps</p></div>
+        </div>
+        <p>Lay out a road by clicking, shape the ground, paint surfaces, drop in ramps, rocks, wrecks and explosive barrels, set where the AI brakes and where it flies, then test-drive it right there. Export gives you a mod folder to unzip into the game.</p>
+        <ul>
+          <li>Terrain sculpting, and road surfaces that change mid-lap (asphalt, dirt, grass, snow, ice)</li>
+          <li>A free-form starting grid, jump zones, a hand-drawn AI line if you want one</li>
+          <li>Optional C# scripting for maps that do more</li>
+          <li>A checker that tells you what will go wrong before you race</li>
+        </ul>
+        <p class="needs">Every MapKit map needs the <b>MapKit</b> mod installed once.</p>
+        <div class="links">
+          <a class="btn primary" href="https://dufsao189.github.io/HalfGripMapKit/editor/">Open the editor</a>
+          <a class="btn" href="https://github.com/dufsao189/HalfGripMapKit/releases/latest">Download MapKit</a>
+          <a class="btn" href="https://github.com/dufsao189/HalfGripMapKit">GitHub</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="maps">
+    <h2>Maps</h2>
+    <p class="lead">New tracks that join the run map's pool next to the game's own, with AI rivals, laps and time objectives. Each one needs <a href="https://github.com/dufsao189/HalfGripMapKit/releases/latest">MapKit</a>.</p>
+    <div class="grid">
+
+      <article class="card">
+        <img class="shot" src="img/ghostgarage-shot.jpg" alt="Ghost Garage's four storeys" loading="lazy">
+        <div class="body">
+          <div class="title">
+            <img src="img/ghostgarage.png" alt="">
+            <div><h3>Ghost Garage</h3><p class="tag">Race up an abandoned car park, then jump off the roof</p></div>
+          </div>
+          <p>A 5.6 km lap through a multi-storey car park in a wasteland, with burnt-out wrecks in the bays and dying neon on every floor. Each storey has its own challenge: a slalom, hairpins, then chicanes. From the roof you launch over an 80 m sinkhole onto a heap of rubble. It has its own soundtrack, "Last Exit".</p>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/dufsao189/HalfGripGhostGarage/releases/latest">Download</a>
+            <a class="btn" href="https://github.com/dufsao189/HalfGripGhostGarage">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="img/figureeight-shot.jpg" alt="Figure Eight from above" loading="lazy">
+        <div class="body">
+          <div class="title">
+            <img src="img/figureeight.png" alt="">
+            <div><h3>Figure Eight</h3><p class="tag">A figure-eight with a bridge over the crossing</p></div>
+          </div>
+          <p>A classic figure-eight where the road climbs onto a bridge and crosses over itself. It's the map the editor opens with, so it's the place to start learning.</p>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/dufsao189/HalfGripFigureEight/releases/latest">Download</a>
+            <a class="btn" href="https://github.com/dufsao189/HalfGripFigureEight">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="img/jumppark-shot.jpg" alt="Jump Park's gap jump" loading="lazy">
+        <div class="body">
+          <div class="title">
+            <img src="img/jumppark.png" alt="">
+            <div><h3>Jump Park</h3><p class="tag">Kickers, a gap jump and banked hairpins</p></div>
+          </div>
+          <p>A 1.6 km jump circuit on dusty flats: kicker ramps on a crest, a gap jump over explosive barrels, and banked hairpins with barriers round the outside, all on half grip.</p>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/dufsao189/HalfGripJumpPark/releases/latest">Download</a>
+            <a class="btn" href="https://github.com/dufsao189/HalfGripJumpPark">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="img/canyonrun-shot.jpg" alt="Canyon Run's raised road" loading="lazy">
+        <div class="body">
+          <div class="title">
+            <img src="img/canyonrun.png" alt="">
+            <div><h3>Canyon Run</h3><p class="tag">A walled desert road in an ash storm</p></div>
+          </div>
+          <p>A 2.5 km road through a rust-red desert, walled both sides, climbing to 36 m on pillars through banked bends. A tower spins in the middle, driven by the map's own script: the example to copy if you want your map to run code.</p>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/dufsao189/HalfGripCanyonRun/releases/latest">Download</a>
+            <a class="btn" href="https://github.com/dufsao189/HalfGripCanyonRun">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="mods">
+    <h2>Gameplay mods</h2>
+    <p class="lead">Changes to how a run plays.</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="body">
+          <div class="title">
+            <img src="img/endless.png" alt="">
+            <div><h3>Endless</h3><p class="tag">Beat the finale and the run keeps going</p></div>
+          </div>
+          <p>Flip the new CLASSIC / ENDLESS switch on the New Run screen. After the finale a new map is dealt and you carry on with the same car, items, money and lives, against tougher drivers every loop, until your last life is gone. Every path also gets +$15 starting money, and it works with Hardcore too.</p>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/dufsao189/HalfGripEndless/releases/latest">Download</a>
+            <a class="btn" href="https://github.com/dufsao189/HalfGripEndless">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="body">
+          <div class="title">
+            <img src="img/rcxd.png" alt="">
+            <div><h3>RCXD</h3><p class="tag">A possessed RC car you throw out of the window</p></div>
+          </div>
+          <p>A Black Market module item. Wind your window down, throw the RC car out, and it hunts the nearest rival and explodes on contact, so keep your own car clear of it. One bullet kills it. It's best with htubdawg's <a href="https://github.com/htubdawg/HalfGripSlapPack">Slap Pack</a> window cranks; without them you right-click to launch it.</p>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/dufsao189/HalfGripRCXD/releases/latest">Download</a>
+            <a class="btn" href="https://github.com/dufsao189/HalfGripRCXD">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card retired">
+        <div class="body">
+          <div class="title">
+            <img src="img/windshield.png" alt="">
+            <div><h3>Windshield <span class="badge">Retired</span></h3><p class="tag">Breakable, windable car windows with wipers</p></div>
+          </div>
+          <p>Real glass you could shoot out, wind down and wipe clear. It's no longer maintained: for working windows, use <a href="https://github.com/htubdawg/HalfGripSlapPack">Slap Pack</a> by htubdawg instead. Don't install the two together.</p>
+          <div class="links">
+            <a class="btn" href="https://github.com/dufsao189/HalfGripWindshield">GitHub (archived)</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>How to install</h2>
+    <div class="start">
+      <ol>
+        <li>Set up <a href="https://github.com/BepInEx/BepInEx">BepInEx 5</a> and <a href="https://github.com/4l3x4nd3r0/HalfGripTools">HalfGripTools</a> 1.0.6 or newer in the game. The <a href="https://github.com/4l3x4nd3r0/HalfGripMods">HalfGripMods installer</a> does both for you.</li>
+        <li>Download a mod's zip from its Download button and unzip it into <code>BepInEx/HalfGripMods/</code> in the game folder. For a map, unzip <a href="https://github.com/dufsao189/HalfGripMapKit/releases/latest">MapKit</a> there too (once).</li>
+        <li>Start the game. HalfGripTools compiles the mods as it loads, so there's no DLL to download.</li>
+      </ol>
+      <p class="needs" style="margin:12px 0 0">Each mod's GitHub page has the details: settings, troubleshooting and how to remove it.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="credit">Made by Dufsao189 and Claude AI ❤️</div>
+    <div>Feedback, bugs and ideas: open an issue on the mod's GitHub page, or say hi on the Half Grip modding Discord.</div>
+    <div>These are fan-made mods. Half Grip is not ours, and these mods aren't made or endorsed by the game's developers.</div>
+  </div>
+</footer>
+
+</body>
+</html>
